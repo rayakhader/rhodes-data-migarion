@@ -1,0 +1,10 @@
+-- Migration cross-reference table (document DDL). Created automatically when create_mig_tables: true
+
+CREATE TABLE MIG_CODE_XREF (
+  SOURCE_SYSTEM VARCHAR2(20),
+  ENTITY_TYPE   VARCHAR2(50),
+  LEGACY_CODE   VARCHAR2(100),
+  TARGET_ID     NUMBER,
+  NOTES         VARCHAR2(500),
+  CONSTRAINT UK_MIG_CODE_XREF UNIQUE (SOURCE_SYSTEM, ENTITY_TYPE, LEGACY_CODE)
+);

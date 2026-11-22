@@ -1,0 +1,25 @@
+2026-10-29 15:26:30,331 INFO    Loading source from cache C:\Users\Raya\Desktop\rhodes-data-migration\loan_migration\.cache\source_1792924320.pkl
+2026-10-29 15:26:33,596 INFO    Connected to Oracle 192.168.1.201:1521/ORCL as RHODES_BANKING
+2026-10-29 15:26:40,739 INFO    Loaded 71787 rows from MIG_CODE_XREF
+2026-10-29 15:26:40,758 INFO    Mapping file mappings/citizen_to_cust_id.csv: 0 entries
+2026-10-29 15:26:40,768 INFO    Mapping file mappings/user_to_user_id.csv: 0 entries
+2026-10-29 15:26:40,769 INFO    Step guarantors     system S
+2026-10-29 15:26:51,403 INFO    PROFILES_TB.SOURCE_CUST_NO loaded: 115707 customer numbers
+2026-10-29 15:31:52,907 INFO    Step guarantors     system C
+2026-10-29 15:34:57,703 INFO    ======================================================================
+2026-10-29 15:34:57,704 INFO    STEP            SYSTEM   INSERTED   REJECTED
+2026-10-29 15:34:57,704 INFO    guarantors      ASALA       36946       2137
+2026-10-29 15:34:57,704 INFO    guarantors      ACAD        22418       5538
+2026-10-29 15:34:57,705 INFO    Rows written per table: {'MIG_CODE_XREF': 59364, 'GUARANTORS_TB': 59364}
+2026-10-29 15:34:57,705 INFO    Code resolution (distinct codes):
+2026-10-29 15:34:57,737 INFO      reject reason:   4665 x PROFILE_ID: no PROFILES_TB row with SOURCE_CUST_NO = # and SOURCE_SYSTEM_ID = #
+2026-10-29 15:34:57,738 INFO      reject reason:   3010 x FUND_ID: loan # was not migrated (status not migrated or not in Loan App)
+2026-10-29 15:34:57,738 INFO    Not executed by design:
+2026-10-29 15:34:57,738 INFO      - Product Details sheet -> C_PRODUCT_TYPE_DTS_TB / C_PRODUCT_TYPES_TB limits (commented out in the mapping document)
+2026-10-29 15:34:57,738 INFO      - Product Master sheet -> C_PRODUCT_TYPES_TB (commented out in the mapping document (only used for PRODUCT_FUNDS_TB))
+2026-10-29 15:34:57,739 INFO      - BANK_CODE -> FUNDS_TB.BANK_ID (document: we don't need to save any data related to bank)
+2026-10-29 15:34:57,739 INFO      - App Status, Decline, Exception, Job Nature/Sub/Sub2, Knowing, Loan Status, Location, Payment Frequency, Reject, PMA User Type -> C_CONSTANTS_TB (table listed without a column mapping)
+2026-10-29 15:34:57,739 INFO      - PROFILE_WORKS_TB, FUND_SOURCES_CUST_CONTRIBUTION_TB (table listed without a column mapping)
+2026-10-29 15:34:57,739 INFO      - User App -> S_USERS_TB, S_USER_PERMS_TB, S_GROUP_USERS_TB, ROLE_USERS_TB (table listed without a column mapping)
+2026-10-29 15:34:57,739 INFO    Report: C:\Users\Raya\Desktop\rhodes-data-migration\loan_migration\output\rejects_20261029_152630.csv
+2026-10-29 15:34:57,739 INFO    Report: C:\Users\Raya\Desktop\rhodes-data-migration\loan_migration\output\resolution_20261029_152630.csv

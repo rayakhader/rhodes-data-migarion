@@ -1,0 +1,98 @@
+# =====================================================================
+#  Loan Applications -> RHODES_BANKING migration settings
+#  (mapping document, revised version)
+#  Every value marked  # FILL  must be checked before a real run.
+# =====================================================================
+
+source:
+  excel_file: "Combined File - Loans Applications.xlsx"
+  systems: [S, C]              # S = Asala sheets, C = ACAD sheets
+  loan_statuses: [2, 3, 6, 7]        # document: active (2) and fully paid (3) loans only
+
+# Value written into MIG_CODE_XREF.SOURCE_SYSTEM
+system_names:
+  S: ASALA
+  C: ACAD
+
+target:
+  user: "RHODES_BANKING"
+  password: "${RHODES_DB_PASSWORD}"      # read from environment variable
+  dsn: "192.168.1.201:1521/ORCL"            # FILL host:port/service_name
+  schema: "RHODES_BANKING"
+  batch_size: 1000
+  # New primary keys: "max" (MAX+1) or the name of a sequence
+  id_strategy:
+    BRANCHES_TB: max
+    BRANCH_CONTACT_DTS_TB: max
+    C_FUND_TYPES_TB: max
+    C_FINANCING_PURPOSES_TB: max
+    C_PRODUCT_TYPES_TB: max
+    FUND_EMPLOYEES_TB: max
+    CURRENCIES_TB: max
+    C_FUND_SOURCES_CUST_CONTRIBUTION_TB: max
+    FUNDS_TB: FUNDS_TB_SEQ                # document: sequence -> put the sequence name here if one exists
+    FUNDS_TB.FUND_FILE_NO: max
+    GUARANTORS_TB: max                    # أو اسم الـ sequence
+  create_mig_tables: true        # create MIG_CODE_XREF (document DDL) if it does not exist
+
+# Digit added in front of the loan number (APPLICATION_NO) in FUNDS_TB.REFERENCE_NUMBER
+# Asala 1010000334 -> 11010000334 , ACAD 1010001075 -> 21010001075
+loan_number_prefix:
+  S: "1"
+  C: "2"
+
+# Codes written into target code columns are prefixed with the system letter (S-1, C-1),
+# because the same code means a different thing in Asala and ACAD.
+prefix_codes_with_system: true
+
+languages:
+  arabic: "AR"                   # FILL LANG_ID for Arabic
+  english: "EN"                  # FILL LANG_ID for English
+
+defaults:
+  user_id: 0                     # CREATED_BY / EXECUTED_BY / APPLYED_BY (document: 0)
+  fund_emp_id: 0                 # LOAN_OFFICER not found in mapping (document: 0)
+  payment_period_type_id: 1      # document
+  payment_period: 0              # document
+  payment_recipient_id: 1        # FILL FUNDS_TB.PAYMENT_TECIPIENT_ID (NOT NULL, no source)
+  branch_country_id: 1           # FILL BRANCHES_TB.COUNTRY_ID (NOT NULL, "under review")
+  branch_state_id: 1             # FILL BRANCHES_TB.STATE_ID   (NOT NULL, "under review")
+  branch_city_id: 1              # FILL BRANCHES_TB.CITY_ID    (NOT NULL)
+
+rules:
+
+  financing_value_column: APPROVED_LOAN_AMOUNT     # document; falls back to LOAN_AMOUNT
+  grace_columns: [GRACE_MONTHS, GRACE_MONTHS_NUMBER]
+  # Live run: read from the database (ALL_TAB_COLUMNS). Used only in --dry-run.
+  # The DDL file of 25/10 had NUMBER(9); the database now has NUMBER(12) for FUND_CUSTOMERS_TB.
+  cust_id_max_digits: 12
+  check_customer_exists: false        # reject loans whose CUST_ID is not in PROFILES_TB (live only)
+  fund_status_constant_main_id: 64   # document: C_CONSTANTS_TB "حالات طلب التمويل"
+
+value_maps:
+  # LOAN_STATUS_CODE -> FUNDS_TB.FUND_STATUS_ID
+  fund_status:                   # mapping document (latest version)
+    2: 6                         # Active loan   -> FUND_STATUS_ID 6
+    3: 9                         # Totally paid  -> FUND_STATUS_ID 9
+    6: 10                        # Rejected -> FUND_STATUS_ID 10
+    7: 13                        # Declined -> FUND_STATUS_ID 13
+  installment_period_type:       # PAYMENT_FREQUENCY_CODE -> INSTALLMENT_PERIOD_TYPE_ID
+    1: 1                         # FILL Monthly
+  grace_type_id: 2               # FILL GRACE_TYPE_ID meaning "months"
+  status_to_status_id:           # source STATUS -> STATUS_ID (table: 1 active, 0 inactive)
+    1: 1
+    2: 0
+  contact_type:
+    phone: 1                     # document: CONTACT_TYPE_ID 1 = mobile
+    email: 4                     # document: CONTACT_TYPE_ID 4
+
+# Optional manual maps (columns SRC_SYS,SRC_CODE,...,TARGET_ID); create templates with init-maps
+mapping_files:
+  customer: "mappings/citizen_to_cust_id.csv"   # CITIZEN_ID -> CUST_ID when it is not the same number
+  user: "mappings/user_to_user_id.csv"          # MODIFY_USER -> UPDATED_BY (default 0)
+
+guarantors:
+  profile_system_column: SOURCE_SYSTEM_ID
+  profile_system_values: {S: 1, C: 2}   # FILL SOURCE_SYSTEM_ID for Asala and ACAD
+
+output_dir: "output"

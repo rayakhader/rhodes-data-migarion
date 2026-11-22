@@ -1,0 +1,37 @@
+2026-10-28 11:10:13,676 INFO    Loading source from cache C:\Users\Raya\Desktop\rhodes-data-migration\loan_migration\.cache\source_1792924320.pkl
+2026-10-28 11:10:15,105 INFO    Mapping file mappings/citizen_to_cust_id.csv: 0 entries
+2026-10-28 11:10:15,107 INFO    Mapping file mappings/user_to_user_id.csv: 0 entries
+2026-10-28 11:10:15,108 INFO    Step branches       system S
+2026-10-28 11:10:15,108 INFO    Step branches       system C
+2026-10-28 11:10:15,109 INFO    Step fund_types     system S
+2026-10-28 11:10:15,110 INFO    Step fund_types     system C
+2026-10-28 11:10:15,111 INFO    Step purposes       system S
+2026-10-28 11:10:15,111 INFO    Step purposes       system C
+2026-10-28 11:10:15,112 INFO    Step product_types  system S
+2026-10-28 11:10:15,113 INFO    Step product_types  system C
+2026-10-28 11:10:15,113 INFO    Step product_funds  system S
+2026-10-28 11:10:15,114 INFO    Step product_funds  system C
+2026-10-28 11:10:15,115 INFO    Step employees      system S
+2026-10-28 11:10:15,116 INFO    Step employees      system C
+2026-10-28 11:10:15,118 INFO    Step currencies     system S
+2026-10-28 11:10:15,119 INFO    Step currencies     system C
+2026-10-28 11:10:15,119 INFO    Step fund_sources   system S
+2026-10-28 11:10:15,198 INFO    Step fund_sources   system C
+2026-10-28 11:10:15,222 INFO    Step fund_sources_rest system S
+2026-10-28 11:10:15,279 INFO    Step fund_sources_rest system C
+2026-10-28 11:10:15,307 INFO    Step funds          system S
+2026-10-28 11:10:15,694 INFO      S: 5000 loans loaded
+2026-10-28 11:10:15,928 INFO      S: 10000 loans loaded
+2026-10-28 11:10:16,153 INFO      S: 15000 loans loaded
+2026-10-28 11:10:16,399 INFO      S: 20000 loans loaded
+2026-10-28 11:10:16,656 INFO      S: 25000 loans loaded
+2026-10-28 11:10:16,940 INFO      S: 30000 loans loaded
+2026-10-28 11:10:17,207 INFO      S: 35000 loans loaded
+2026-10-28 11:10:17,669 INFO      S: 40000 loans loaded
+2026-10-28 11:10:17,920 INFO      S: 45000 loans loaded
+2026-10-28 11:10:18,172 INFO      S: 50000 loans loaded
+2026-10-28 11:10:18,231 INFO    Step funds          system C
+2026-10-28 11:10:18,513 INFO      C: 5000 loans loaded
+2026-10-28 11:10:18,755 INFO      C: 10000 loans loaded
+2026-10-28 11:10:18,973 INFO      C: 15000 loans loaded
+2026-10-28 11:10:19,211 INFO      C: 20000 loans loaded

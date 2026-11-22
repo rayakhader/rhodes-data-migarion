@@ -1,0 +1,89 @@
+2026-10-28 11:11:11,320 INFO    Loading source from cache C:\Users\Raya\Desktop\rhodes-data-migration\loan_migration\.cache\source_1792924320.pkl
+2026-10-28 11:11:12,980 INFO    Connected to Oracle 192.168.1.201:1521/ORCL as RHODES_BANKING
+2026-10-28 11:11:13,003 INFO    Loaded 0 rows from MIG_CODE_XREF
+2026-10-28 11:11:13,005 INFO    Mapping file mappings/citizen_to_cust_id.csv: 0 entries
+2026-10-28 11:11:13,006 INFO    Mapping file mappings/user_to_user_id.csv: 0 entries
+2026-10-28 11:11:13,006 INFO    Step branches       system S
+2026-10-28 11:11:13,137 INFO    Step branches       system C
+2026-10-28 11:11:13,289 INFO    Step fund_types     system S
+2026-10-28 11:11:13,595 INFO    Step fund_types     system C
+2026-10-28 11:11:13,680 INFO    Step purposes       system S
+2026-10-28 11:11:13,730 INFO    Step purposes       system C
+2026-10-28 11:11:13,766 INFO    Step product_types  system S
+2026-10-28 11:11:14,011 INFO    Step product_types  system C
+2026-10-28 11:11:14,070 INFO    Step product_funds  system S
+2026-10-28 11:11:14,099 INFO    Step product_funds  system C
+2026-10-28 11:11:14,127 INFO    Step employees      system S
+2026-10-28 11:11:14,574 INFO    Step employees      system C
+2026-10-28 11:11:14,987 INFO    Step currencies     system S
+2026-10-28 11:11:15,072 INFO    Step currencies     system C
+2026-10-28 11:11:15,121 INFO    Step fund_sources   system S
+2026-10-28 11:11:15,698 INFO    Step fund_sources   system C
+2026-10-28 11:11:15,905 INFO    Step fund_sources_rest system S
+2026-10-28 11:11:16,334 INFO    Step fund_sources_rest system C
+2026-10-28 11:11:16,577 INFO    Step funds          system S
+2026-10-28 11:11:16,701 INFO    Customer id columns in the database: FUNDS_TB.CUST_ID NUMBER(12), FUND_CUSTOMERS_TB.CUSTOMER_ID NUMBER(12) -> max 12 digits
+2026-10-28 11:12:26,965 INFO      S: 5000 loans loaded
+2026-10-28 11:13:40,015 INFO      S: 10000 loans loaded
+2026-10-28 11:14:53,236 INFO      S: 15000 loans loaded
+2026-10-28 11:16:09,511 INFO      S: 20000 loans loaded
+2026-10-28 11:17:26,522 INFO      S: 25000 loans loaded
+2026-10-28 11:18:41,149 INFO      S: 30000 loans loaded
+2026-10-28 11:19:53,609 INFO      S: 35000 loans loaded
+2026-10-28 11:21:06,634 INFO      S: 40000 loans loaded
+2026-10-28 11:22:16,432 INFO      S: 45000 loans loaded
+2026-10-28 11:23:27,364 INFO      S: 50000 loans loaded
+2026-10-28 11:23:43,260 INFO    Step funds          system C
+2026-10-28 11:23:43,324 INFO    Customer id columns in the database: FUNDS_TB.CUST_ID NUMBER(12), FUND_CUSTOMERS_TB.CUSTOMER_ID NUMBER(12) -> max 12 digits
+2026-10-28 11:25:01,146 INFO      C: 5000 loans loaded
+2026-10-28 11:26:15,657 INFO      C: 10000 loans loaded
+2026-10-28 11:27:30,077 INFO      C: 15000 loans loaded
+2026-10-28 11:28:40,041 INFO      C: 20000 loans loaded
+2026-10-28 11:28:43,862 INFO    ======================================================================
+2026-10-28 11:28:43,862 INFO    STEP            SYSTEM   INSERTED   REJECTED
+2026-10-28 11:28:43,862 INFO    branches        ASALA          15          0
+2026-10-28 11:28:43,862 INFO    branches        ACAD           17          0
+2026-10-28 11:28:43,862 INFO    fund_types      ASALA          42          0
+2026-10-28 11:28:43,862 INFO    fund_types      ACAD           10          0
+2026-10-28 11:28:43,863 INFO    purposes        ASALA           2          0
+2026-10-28 11:28:43,863 INFO    purposes        ACAD            2          0
+2026-10-28 11:28:43,863 INFO    product_types   ASALA          21          0
+2026-10-28 11:28:43,863 INFO    product_types   ACAD            5          0
+2026-10-28 11:28:43,863 INFO    product_funds   ASALA          41          0
+2026-10-28 11:28:43,863 INFO    product_funds   ACAD           13          0
+2026-10-28 11:28:43,863 INFO    employees       ASALA          60          0
+2026-10-28 11:28:43,863 INFO    employees       ACAD           58          0
+2026-10-28 11:28:43,863 INFO    currencies      ASALA           2          0
+2026-10-28 11:28:43,864 INFO    currencies      ACAD            0          0
+2026-10-28 11:28:43,864 INFO    fund_sources    ASALA          47          0
+2026-10-28 11:28:43,864 INFO    fund_sources    ACAD           21          0
+2026-10-28 11:28:43,864 INFO    fund_sources_rest ASALA          37          0
+2026-10-28 11:28:43,864 INFO    fund_sources_rest ACAD           19          0
+2026-10-28 11:28:43,864 INFO    funds           ASALA       51147          0
+2026-10-28 11:28:43,864 INFO    funds           ACAD        20272          0
+2026-10-28 11:28:43,864 INFO    Rows written per table: {'MIG_CODE_XREF': 71787, 'BRANCHES_TB': 32, 'BRANCH_LANGS_TB': 64, 'C_FUND_TYPES_TB': 52, 'C_FINANCING_PURPOSES_TB': 4, 'C_FINANCING_PURPOSES_LANGS_TB': 8, 'C_PRODUCT_TYPES_TB': 26, 'C_PRODUCT_TYPE_LANGS_TB': 52, 'PRODUCT_FUNDS_TB': 54, 'FUND_EMPLOYEES_TB': 118, 'CURRENCIES_TB': 2, 'CURRENCY_LANGS_TB': 4, 'C_FUND_SOURCES_CUST_CONTRIBUTION_TB': 124, 'FUNDS_TB': 71419, 'FUND_CUSTOMERS_TB': 71419}
+2026-10-28 11:28:43,865 INFO    Code resolution (distinct codes):
+2026-10-28 11:28:43,866 INFO      BRANCH             APPLIED - found in MIG_CODE_XREF          27
+2026-10-28 11:28:43,866 INFO      BRANCH             CREATED - new row + MIG_CODE_XREF         32
+2026-10-28 11:28:43,866 INFO      CURRENCY           APPLIED - found in target table           15
+2026-10-28 11:28:43,866 INFO      CURRENCY           CREATED - new row + MIG_CODE_XREF          2
+2026-10-28 11:28:43,866 INFO      EMPLOYEE           APPLIED - found in MIG_CODE_XREF          47
+2026-10-28 11:28:43,866 INFO      EMPLOYEE           CREATED - new row + MIG_CODE_XREF        118
+2026-10-28 11:28:43,866 INFO      EMPLOYEE           NOT APPLIED                              200
+2026-10-28 11:28:43,866 INFO      FINANCING_PURPOSE  APPLIED - found in target table            4
+2026-10-28 11:28:43,867 INFO      FINANCING_PURPOSE  CREATED - new row + MIG_CODE_XREF          4
+2026-10-28 11:28:43,867 INFO      FUND_SOURCE        APPLIED - found in MIG_CODE_XREF          68
+2026-10-28 11:28:43,867 INFO      FUND_SOURCE        CREATED - new row + MIG_CODE_XREF        124
+2026-10-28 11:28:43,867 INFO      FUND_STATUS        APPLIED - fixed value                      8
+2026-10-28 11:28:43,867 INFO      FUND_TYPE          APPLIED - found in target table           83
+2026-10-28 11:28:43,867 INFO      FUND_TYPE          CREATED - new row + MIG_CODE_XREF         52
+2026-10-28 11:28:43,867 INFO      PRODUCT_TYPE       APPLIED - found in target table           34
+2026-10-28 11:28:43,867 INFO      PRODUCT_TYPE       CREATED - new row + MIG_CODE_XREF         26
+2026-10-28 11:28:43,868 INFO    Not executed by design:
+2026-10-28 11:28:43,868 INFO      - Product Details sheet -> C_PRODUCT_TYPE_DTS_TB / C_PRODUCT_TYPES_TB limits (commented out in the mapping document)
+2026-10-28 11:28:43,868 INFO      - Product Master sheet -> C_PRODUCT_TYPES_TB (commented out in the mapping document (only used for PRODUCT_FUNDS_TB))
+2026-10-28 11:28:43,868 INFO      - BANK_CODE -> FUNDS_TB.BANK_ID (document: we don't need to save any data related to bank)
+2026-10-28 11:28:43,869 INFO      - App Status, Decline, Exception, Job Nature/Sub/Sub2, Knowing, Loan Status, Location, Payment Frequency, Reject, PMA User Type -> C_CONSTANTS_TB (table listed without a column mapping)
+2026-10-28 11:28:43,869 INFO      - PROFILE_WORKS_TB, FUND_SOURCES_CUST_CONTRIBUTION_TB (table listed without a column mapping)
+2026-10-28 11:28:43,869 INFO      - User App -> S_USERS_TB, S_USER_PERMS_TB, S_GROUP_USERS_TB, ROLE_USERS_TB (table listed without a column mapping)
+2026-10-28 11:28:43,869 INFO    Report: C:\Users\Raya\Desktop\rhodes-data-migration\loan_migration\output\resolution_20261028_111111.csv

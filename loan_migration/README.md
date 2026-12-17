@@ -45,7 +45,8 @@ pip install -r requirements.txt
 
 **لا يُنفَّذ (حسب الملف):** Product Details، Product Master → `C_PRODUCT_TYPES_TB`، أي بيانات بنك،
 والجداول المذكورة بدون Mapping (`C_CONSTANTS_TB` للأكواد، `PROFILE_WORKS_TB`، `FUND_SOURCES_CUST_CONTRIBUTION_TB`،
-`S_USERS_TB`، `S_USER_PERMS_TB`، `S_GROUP_USERS_TB`، `ROLE_USERS_TB`). هذه الجداول لا يلمسها السكربت.
+`S_USER_PERMS_TB`، `S_GROUP_USERS_TB`، `ROLE_USERS_TB`). هذه الجداول لا يلمسها السكربت.
+`S_USERS_TB` يُعبّأ من شيت Employee Code (بدل `FUND_EMPLOYEES_TB`)، والقيم الافتراضية للأعمدة التي ليس لها بيانات في `config.yaml` → `s_users.defaults`.
 
 ## 4. التقارير بعد كل تشغيل (`output/`)
 

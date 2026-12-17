@@ -7,7 +7,8 @@ Re-running is safe: anything already found is reused, nothing is inserted twice.
 
 NOT executed on purpose (document): Product Details sheet, Product Master -> C_PRODUCT_TYPES_TB,
 bank data, and tables listed without a column mapping (C_CONSTANTS_TB lookups, PROFILE_WORKS_TB,
-FUND_SOURCES_CUST_CONTRIBUTION_TB, S_USERS_TB, S_USER_PERMS_TB, S_GROUP_USERS_TB, ROLE_USERS_TB).
+FUND_SOURCES_CUST_CONTRIBUTION_TB, S_USER_PERMS_TB, S_GROUP_USERS_TB, ROLE_USERS_TB).
+Employee Code sheet -> S_USERS_TB.
 """
 import calendar
 import logging
@@ -185,22 +186,63 @@ def product_funds(ctx, sys_):
     return len(rows)
 
 
-# ---------------------------------------------------------------- employees (Employee Code sheet)
+# ---------------------------------------------------------------- employees (Employee Code sheet) -> S_USERS_TB
+EMP_TABLE = "S_USERS_TB"
+EMP_ENTITY = "EMPLOYEE_USER"   # new XREF entity: older EMPLOYEE rows point at FUND_EMPLOYEES_TB ids
+
+
+def _emp_defaults(ctx):
+    """Values for the S_USERS_TB columns the sheet has no data for (config.yaml -> s_users.defaults)."""
+    return (ctx.cfg.get("s_users") or {}).get("defaults") or {}
+
+
+def _phone(value):
+    """Mobile number, or None for the '000 00 0000000' placeholder."""
+    text = to_text(value, 50)
+    return text if text and any(ch not in "0 -+" for ch in text) else None
+
+
+def _id_num(value):
+    """ID card number as text: 923265268.0 -> '923265268', leading zeros kept."""
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return to_text(value, 50)
+
+
 def employees(ctx, sys_):
+    defaults = _emp_defaults(ctx)
     rows, seen = [], set()
     for r in ctx.src.sheet(sys_, "Employee Code"):
         code = norm_code(r.get("EMP_NO"))
         if code is None or code in seen:      # C sheet repeats each employee per payroll month
             continue
         seen.add(code)
-        name = to_text(_first(r.get("EMP_NAME"), r.get("ARABIC_NAME_FULL"), r.get("ENGLISH_NAME_FULL")), 400)
+        name = to_text(_first(r.get("EMP_NAME"), r.get("ARABIC_NAME_FULL"), r.get("ENGLISH_NAME_FULL")), 200)
         if not name:
-            ctx.log_resolution(sys_, "EMPLOYEE", code, "employees", NOT_APPLIED, None, "EMP_NAME is empty (EMP_FULL_NAME is NOT NULL)")
+            ctx.log_resolution(sys_, EMP_ENTITY, code, "employees", NOT_APPLIED, None,
+                               "EMP_NAME is empty (USER_FULL_NAME is required)")
             continue
-        eid, new = _get_or_create(ctx, sys_, "EMPLOYEE", code, "employees", "FUND_EMPLOYEES_TB", "EMP_ID", notes=name)
-        if new:
-            rows.append({"EMP_ID": eid, "EMP_FULL_NAME": name, "CREATED_ON": ctx.now, "CREATED_BY": ctx.defaults.get("user_id", 0)})
-    ctx.db.insert("FUND_EMPLOYEES_TB", rows)
+        # S_USERS_TB.EMP_ID stores the prefixed EMP_NO (S-60130 / C-18): it is the code column used on re-runs
+        uid, new = _get_or_create(ctx, sys_, EMP_ENTITY, code, "employees", EMP_TABLE, "USER_ID", "EMP_ID", notes=name)
+        if not new:
+            continue
+        emp_code = ctx.code(sys_, code)
+        row = {
+            "USER_ID": uid,
+            "USER_NAME": emp_code,
+            "USER_FULL_NAME": name,
+            "JOB_TITLE": to_text(_first(r.get("JOB_DESC_A"), r.get("JOB_DESC_E"), r.get("JOB")), 200),
+            "EMP_ID": emp_code,
+            "ID_NUM": _id_num(r.get("CARD_NO")),
+            "EMAIL": to_text(r.get("EMAIL"), 200),
+            "CELULAR": _phone(r.get("MOBILE_NO")),
+            "IS_LOAN_EMPLOYEE": 1,
+            "CREATED_ON": ctx.now, "CREATED_BY": ctx.defaults.get("user_id", 0)}
+        for col, value in defaults.items():   # default for columns without data (or empty in this row)
+            if row.get(col) is None:
+                row[col] = value
+        rows.append(row)
+    ctx.db.insert(EMP_TABLE, rows)
     return len(rows)
 
 
@@ -382,12 +424,12 @@ def build_fund(ctx, sys_, r, valid_status=None):
         source_id = None
     elif r.get("FUND_SOURCE_CODE") is not None:
         res("FUND_SOURCE", "FUND_SOURCE_CODE", "C_FUND_SOURCES_CUST_CONTRIBUTION_TB")
-    emp, result, why = res("EMPLOYEE", "LOAN_OFFICER", "FUND_EMPLOYEES_TB", record=False)
+    emp, result, why = res(EMP_ENTITY, "LOAN_OFFICER", EMP_TABLE, "EMP_ID", "USER_ID", record=False)
     if emp is None and r.get("LOAN_OFFICER") is not None:
-        ctx.log_resolution(sys_, "EMPLOYEE", norm_code(r.get("LOAN_OFFICER")), "funds", NOT_APPLIED, None,
+        ctx.log_resolution(sys_, EMP_ENTITY, norm_code(r.get("LOAN_OFFICER")), "funds", NOT_APPLIED, None,
                            f"{why} -> FUND_EMP_ID = {d.get('fund_emp_id', 0)} (document default)")
     elif emp is not None:
-        ctx.log_resolution(sys_, "EMPLOYEE", norm_code(r.get("LOAN_OFFICER")), "funds", result, emp, why)
+        ctx.log_resolution(sys_, EMP_ENTITY, norm_code(r.get("LOAN_OFFICER")), "funds", result, emp, why)
 
     if errors:
         return None, " | ".join(errors)
@@ -535,5 +577,5 @@ NOT_EXECUTED = [
     ("App Status, Decline, Exception, Job Nature/Sub/Sub2, Knowing, Loan Status, Location, Payment Frequency, Reject, PMA User Type -> C_CONSTANTS_TB",
      "table listed without a column mapping"),
     ("PROFILE_WORKS_TB, FUND_SOURCES_CUST_CONTRIBUTION_TB", "table listed without a column mapping"),
-    ("User App -> S_USERS_TB, S_USER_PERMS_TB, S_GROUP_USERS_TB, ROLE_USERS_TB", "table listed without a column mapping"),
+    ("User App -> S_USERS_TB, S_USER_PERMS_TB, S_GROUP_USERS_TB, ROLE_USERS_TB", "table listed without a column mapping (S_USERS_TB is filled from the Employee Code sheet)"),
 ]

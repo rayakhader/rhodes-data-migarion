@@ -27,7 +27,7 @@ target:
     C_FUND_TYPES_TB: max
     C_FINANCING_PURPOSES_TB: max
     C_PRODUCT_TYPES_TB: max
-    FUND_EMPLOYEES_TB: max
+    S_USERS_TB: max                       # Employee Code sheet (was FUND_EMPLOYEES_TB)
     CURRENCIES_TB: max
     C_FUND_SOURCES_CUST_CONTRIBUTION_TB: max
     FUNDS_TB: FUNDS_TB_SEQ                # document: sequence -> put the sequence name here if one exists
@@ -90,6 +90,35 @@ value_maps:
 mapping_files:
   customer: "mappings/citizen_to_cust_id.csv"   # CITIZEN_ID -> CUST_ID when it is not the same number
   user: "mappings/user_to_user_id.csv"          # MODIFY_USER -> UPDATED_BY (default 0)
+
+# Employee Code sheet -> S_USERS_TB: values for the columns the sheet has no data for.
+# Values marked "table default" are the same as the DDL DEFAULT; ~ means NULL.
+# A default is also used when a mapped column (JOB_TITLE, ID_NUM, EMAIL, CELULAR) is empty for a row.
+s_users:
+  defaults:
+    BRANCH_ID: ~                 # FILL no branch in the Employee Code sheet
+    OFFICE_ID: ~
+    APP_LANG_ID: AR              # table default
+    ACCOUNT_VALIDITY_DATE: ~
+    USER_PASS: ~                 # FILL initial password (users cannot log in while it is NULL)
+    PASS_WRONG_COUNT: 0          # table default
+    PASS_EXPIRE_ON: ~
+    PASS_CHANGE_FLAG: 1          # table default (force password change at first login)
+    BOX_ACC_NUM: ~
+    USER_TYPE_ID: 1              # table default
+    PROFILE_ID: ~
+    PRIVILEGE_DATA: 1            # table default
+    CELULAR_COUNTRY_ID: ~
+    ADMIN_FLAG: 0                # table default
+    NOTES: ~
+    LAST_ACTIVITY_DATE: ~
+    USER_STATUS_ID: 1            # table default (active)
+    UPDATED_ON: ~
+    UPDATED_BY: ~
+    LOAN_SUPERVISOR: ~
+    ROLE_ID: ~                   # FILL role for migrated employees, if any
+    ATTEMPTS_COUNT: 0            # table default
+    LANG_ID: NA                  # table default
 
 guarantors:
   profile_system_column: SOURCE_SYSTEM_ID
